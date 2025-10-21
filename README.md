@@ -25,6 +25,68 @@ O projeto será documentado aqui, desde as ideias iniciais até a versão final 
 
 ---
 
+## 🗂️ Estrutura de Pastas
+
+```bash
+FisdGame/
+│
+├── 📁 assets/ # Recursos brutos (não editados)
+│ ├── art/ # Imagens, sprites, tilesets, backgrounds
+│ │ ├── characters/ # Personagens
+│ │ ├── enemies/ # Inimigos
+│ │ ├── tilesets/ # Conjuntos de tiles
+│ │ ├── props/ # Objetos de cenário
+│ │ └── ui/ # Elementos de interface (botões, HUD, etc.)
+│ │
+│ ├── audio/ # Arquivos de som e música
+│ │ ├── sfx/ # Efeitos sonoros (tiro, pulo, dano, etc.)
+│ │ └── music/ # Trilhas sonoras
+│ │
+│ └── fonts/ # Fontes usadas no jogo
+│
+├── 📁 scenes/ # Cenas do Godot (.tscn)
+│ ├── levels/ # Fases do jogo
+│ ├── ui/ # Menus, HUD, telas de pausa, etc.
+│ ├── characters/ # Jogadores, NPCs, inimigos
+│ └── misc/ # Outras cenas auxiliares
+│
+├── 📁 scripts/ # Scripts GDScript (.gd)
+│ ├── player/ # Lógica do jogador
+│ ├── enemies/ # Lógica dos inimigos
+│ ├── ui/ # Scripts de interface
+│ ├── systems/ # Mecânicas centrais (inventário, física, etc.)
+│ └── utils/ # Scripts genéricos/reutilizáveis
+│
+├── 📁 shaders/ # Shaders personalizados (se houver)
+│
+├── 📁 data/ # Dados salvos, configurações ou JSONs
+│
+│   # Documentos do projeto
+├── README.md # Este arquivo
+├── roadmap.md # Cronograma e objetivos
+├── design_doc.md # Documento de design do jogo (GDD)
+│
+├── 📁 exports/ # Builds geradas para Itch.io e testes
+│
+├── 📁 tests/ # Testes de cena ou protótipos rápidos
+│
+├── icon.png # Ícone do jogo
+├── project.godot # Arquivo principal do projeto
+└── LICENSE # (opcional) Licença ou créditos
+```
+
+---
+
+## 📘 Documentação
+
+| Documento        | Descrição |
+|------------------|------------|
+| `README.md`      | Visão geral e registro de progresso. |
+| `roadmap.md`     | Planejamento de etapas do desenvolvimento. |
+| `design_doc.md`  | Documento de design do jogo (história, gameplay, arte, etc.). |
+
+---
+
 ## 📅 Cronograma e Etapas
 
 | Etapa | Descrição | Status |
