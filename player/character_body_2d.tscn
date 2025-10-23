@@ -1,6 +1,7 @@
-[gd_scene load_steps=20 format=3 uid="uid://cnb5oqmo7sga7"]
+[gd_scene load_steps=29 format=3 uid="uid://cnb5oqmo7sga7"]
 
 [ext_resource type="Script" uid="uid://co7sbdkmaq0x3" path="res://player/character_body_2d.gd" id="1_liy72"]
+[ext_resource type="Texture2D" uid="uid://bqsaw0p4qijw1" path="res://Legacy-Fantasy - High Forest 2.3/Character/Dead/Dead-Sheet.png" id="2_scca8"]
 [ext_resource type="Texture2D" uid="uid://djb3j7isj88mt" path="res://Legacy-Fantasy - High Forest 2.3/Character/Idle/Idle-Sheet.png" id="2_ydsn6"]
 [ext_resource type="Texture2D" uid="uid://gvoovrb7w0hc" path="res://Legacy-Fantasy - High Forest 2.3/Character/Jump-End/Jump-End-Sheet.png" id="3_scca8"]
 [ext_resource type="Texture2D" uid="uid://4qu8ckg83l5v" path="res://Legacy-Fantasy - High Forest 2.3/Character/Run/Run-Sheet.png" id="4_5fe0u"]
@@ -8,6 +9,38 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ydsn6"]
 radius = 13.0
 height = 56.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fe0u"]
+atlas = ExtResource("2_scca8")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uj6h5"]
+atlas = ExtResource("2_scca8")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk5vj"]
+atlas = ExtResource("2_scca8")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgkli"]
+atlas = ExtResource("2_scca8")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pcmd"]
+atlas = ExtResource("2_scca8")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exjjj"]
+atlas = ExtResource("2_scca8")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx0am"]
+atlas = ExtResource("2_scca8")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s3q5"]
+atlas = ExtResource("2_scca8")
+region = Rect2(560, 0, 80, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_00gdi"]
 atlas = ExtResource("2_ydsn6")
@@ -63,6 +96,35 @@ region = Rect2(560, 0, 80, 80)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uj6h5"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fe0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uj6h5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hk5vj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgkli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pcmd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exjjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx0am")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_8s3q5")
+}],
+"loop": true,
+"name": &"dead_player",
+"speed": 9.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_00gdi")
@@ -125,8 +187,10 @@ script = ExtResource("1_liy72")
 shape = SubResource("CapsuleShape2D_ydsn6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 12)
 sprite_frames = SubResource("SpriteFrames_uj6h5")
-animation = &"jump_player"
+animation = &"dead_player"
+frame_progress = 0.92419183
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 

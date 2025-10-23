@@ -1,14 +1,31 @@
 extends CharacterBody2D
 
+signal player_died
 
 const SPEED = 200.0
-const JUMP_VELOCITY = -300.0
+const JUMP_VELOCITY = -600.0
 
-var is_jumping = false;
+var is_jumping = false
+var is_alive = true
 
 @onready var animation := $AnimatedSprite2D as AnimatedSprite2D
 
+func die() -> void:
+	if not is_alive:
+		return
+		
+	is_alive = false
+	animation.play("dead_player") # Certifique-se de ter esta animação
+	emit_signal("player_died")
+	# Você pode adicionar um timer para reiniciar o nível
+	await get_tree().create_timer(1.0).timeout
+	# Reinicia o nível atual
+	get_tree().reload_current_scene()
+
 func _physics_process(delta: float) -> void:
+	if not is_alive:
+		return
+		
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -36,3 +53,12 @@ func _physics_process(delta: float) -> void:
 		animation.play("idle_player")
 
 	move_and_slide()
+	
+	# Verifica colisão com inimigos
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		
+		# Verifica se colidiu com um inimigo (procura pelo nome do node ou grupo)
+		if collider.is_in_group("enemies") or collider.name.begins_with("inimigo"):
+			die()
