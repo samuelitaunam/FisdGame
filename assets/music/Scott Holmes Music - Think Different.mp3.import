@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cgks70cc8w63l"
+path="res://.godot/imported/Scott Holmes Music - Think Different.mp3-30375e14d8e8ec7a345742522285d2a1.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Scott Holmes Music - Think Different.mp3"
+dest_files=["res://.godot/imported/Scott Holmes Music - Think Different.mp3-30375e14d8e8ec7a345742522285d2a1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
